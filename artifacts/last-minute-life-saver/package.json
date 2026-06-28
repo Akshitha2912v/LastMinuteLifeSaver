@@ -24,6 +24,7 @@
     "vite": "catalog:"
   },
   "dependencies": {
-    "react-router-dom": "^7.18.0"
+    "react-router-dom": "^7.18.0",
+    "recharts": "^2.15.4"
   }
 }

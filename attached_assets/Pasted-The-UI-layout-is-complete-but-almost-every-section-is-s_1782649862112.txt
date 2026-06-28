@@ -1,0 +1,121 @@
+The UI layout is complete, but almost every section is static.
+
+Convert this into a fully functional productivity web application.
+
+Requirements:
+
+GENERAL
+- Every sidebar item must navigate correctly using React Router.
+- No placeholder components.
+- No dummy buttons.
+- Every button must perform an action.
+- Maintain the current UI design.
+
+DASHBOARD
+- Today's Tasks card should show the real number of tasks.
+- Completed should update automatically.
+- Overdue should calculate from due dates.
+- Productivity score should update dynamically.
+- Clicking any dashboard card should navigate to the relevant page.
+
+TASK MANAGER
+- Add Task button opens a modal.
+- Edit task.
+- Delete task.
+- Mark complete.
+- Filter by:
+  - Today
+  - Upcoming
+  - Completed
+  - Overdue
+- Search tasks.
+- Sort by priority.
+- Save everything using localStorage.
+
+AI PLANNER
+- Connect to Gemini API.
+- User enters a goal.
+- AI generates:
+  - schedule
+  - subtasks
+  - deadlines
+  - priorities
+- User can directly add generated tasks.
+
+CALENDAR
+- Monthly calendar.
+- Weekly calendar.
+- Daily view.
+- Clicking a date shows tasks.
+- Drag tasks between dates.
+- Add events.
+
+TODAY'S SCHEDULE
+- Every schedule item should be clickable.
+- Edit schedule.
+- Delete schedule.
+- Mark finished.
+- Add new schedule item.
+
+HIGH RISK TASKS
+- Clicking a task opens its details.
+- Update progress.
+- Change priority.
+- Mark completed.
+
+AI RECOMMENDATIONS
+- Generate recommendations dynamically.
+- Clicking a recommendation should:
+  - create task
+  - reschedule task
+  - open planner
+  - dismiss recommendation
+
+SEARCH
+- Search across:
+  - tasks
+  - calendar
+  - schedule
+  - AI plans
+
+NOTIFICATIONS
+- Working notification center.
+- Upcoming reminders.
+- Overdue reminders.
+- Task completed notifications.
+
+PROFILE
+- Profile dropdown.
+- Edit profile.
+- Theme settings.
+- Logout.
+
+SETTINGS
+- Dark mode.
+- Light mode.
+- Notification settings.
+- AI settings.
+- Data export.
+- Clear all data.
+
+ANALYTICS
+- Charts using Recharts.
+- Weekly productivity.
+- Monthly productivity.
+- Completion rate.
+- Category breakdown.
+- Time spent.
+
+DATA
+- Use React Context for state management.
+- Persist everything in localStorage.
+- No data should disappear after refresh.
+
+UX
+- Loading states.
+- Empty states.
+- Success toasts.
+- Confirmation dialogs.
+- Responsive design.
+
+Fix every non-functional component until the application behaves like a real productivity application instead of a static UI.
