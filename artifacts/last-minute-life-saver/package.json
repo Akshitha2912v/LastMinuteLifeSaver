@@ -22,5 +22,8 @@
     "react-dom": "catalog:",
     "tailwindcss": "catalog:",
     "vite": "catalog:"
+  },
+  "dependencies": {
+    "react-router-dom": "^7.18.0"
   }
 }
