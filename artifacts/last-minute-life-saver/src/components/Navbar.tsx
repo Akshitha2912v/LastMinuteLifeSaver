@@ -25,7 +25,8 @@ export default function Navbar() {
           <div className="flex-1">
             <h1 className="text-lg font-bold text-slate-800 dark:text-slate-100">{getGreeting()}, {profile.name.split(" ")[0]} 👋</h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              {today} — {computedStats.overdue > 0 ? <><span className="text-rose-500 font-semibold">{computedStats.overdue} overdue</span> · </> : null}
+              {today} —{" "}
+              {computedStats.overdue > 0 ? <><span className="text-rose-500 font-semibold">{computedStats.overdue} overdue</span> · </> : null}
               <span className="text-violet-600 font-semibold">{computedStats.tasksToday} tasks</span> today
             </p>
           </div>
@@ -42,6 +43,7 @@ export default function Navbar() {
           </button>
 
           <div className="flex items-center gap-2">
+            {/* Notification bell */}
             <div className="relative">
               <button
                 onClick={() => { setShowNotif(v => !v); setShowProfile(false); }}
@@ -51,12 +53,15 @@ export default function Navbar() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                 </svg>
                 {unread > 0 && (
-                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-rose-500 text-white text-xs font-bold rounded-full flex items-center justify-center leading-none">{unread > 9 ? "9+" : unread}</span>
+                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-rose-500 text-white text-xs font-bold rounded-full flex items-center justify-center leading-none">
+                    {unread > 9 ? "9+" : unread}
+                  </span>
                 )}
               </button>
               {showNotif && <NotificationCenter onClose={() => setShowNotif(false)} />}
             </div>
 
+            {/* Profile button */}
             <div className="relative">
               <button
                 onClick={() => { setShowProfile(v => !v); setShowNotif(false); }}
@@ -66,9 +71,17 @@ export default function Navbar() {
                   <p className="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-tight">{profile.name}</p>
                   <p className="text-xs text-violet-600 font-medium">{profile.plan} Plan</p>
                 </div>
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white text-xs font-bold shadow-md shadow-violet-500/30">
-                  {initials}
-                </div>
+                {profile.avatar ? (
+                  <img
+                    src={profile.avatar}
+                    alt={profile.name}
+                    className="w-9 h-9 rounded-xl object-cover shadow-md shadow-violet-500/20"
+                  />
+                ) : (
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white text-xs font-bold shadow-md shadow-violet-500/30">
+                    {initials}
+                  </div>
+                )}
               </button>
               {showProfile && <ProfileDropdown onClose={() => setShowProfile(false)} />}
             </div>

@@ -22,7 +22,7 @@ export interface AppSettings {
   notifications: { email: boolean; push: boolean; aiAlerts: boolean; weeklySummary: boolean; teamActivity: boolean; };
   ai: { apiKey: string; model: string; };
 }
-export interface Profile { name: string; email: string; role: string; timezone: string; plan: string; }
+export interface Profile { name: string; email: string; role: string; timezone: string; plan: string; bio: string; avatar: string; }
 export interface Toast { id: number; message: string; type: "success" | "error" | "info" | "warning"; }
 
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -55,7 +55,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   notifications: { email: true, push: true, aiAlerts: true, weeklySummary: false, teamActivity: true },
   ai: { apiKey: "", model: "gemini-2.0-flash" },
 };
-const DEFAULT_PROFILE: Profile = { name: "Jordan Smith", email: "jordan@lastminutelifesaver.com", role: "Product Manager", timezone: "UTC-5 (EST)", plan: "Pro" };
+const DEFAULT_PROFILE: Profile = { name: "Jordan Smith", email: "jordan@lastminutelifesaver.com", role: "Product Manager", timezone: "UTC-5 (EST)", plan: "Pro", bio: "Productivity enthusiast and project lead. Passionate about shipping great products on time.", avatar: "" };
 
 function load<T>(key: string, fallback: T): T {
   try { const v = localStorage.getItem(key); return v ? (JSON.parse(v) as T) : fallback; } catch { return fallback; }
